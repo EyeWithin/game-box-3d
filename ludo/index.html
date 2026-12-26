@@ -594,6 +594,28 @@ body.joined .token.option{cursor:pointer}
 @media(max-width:380px){nav #new{width:29px}nav #friends{padding:0 8px!important;gap:4px}#window .rseat{gap:6px}#window .rseat small{font-size:11px}}
 @media(max-width:335px){nav #friends svg{display:none}.duo h1 svg,.single h1 svg{width:24px;height:24px}#window .rseat span{font-size:11px}}
 @media(max-height:720px){#window .roombox{padding:10px;margin:10px 0}#window .rseat{min-height:34px}#window .rseat svg{width:25px;height:25px}#window #roomStart{margin-top:13px}}
+#joinCode{font-size:21px;letter-spacing:.32em}
+#joinCode::placeholder{font-size:16px}
+#requests:not(:empty){display:grid;gap:6px;margin:10px 0;max-height:154px;overflow:auto}
+#requests:not(:empty):before{content:"Wants to join";font-weight:800;font-size:14px}
+.knock{display:flex;gap:7px;align-items:center;padding:7px 10px;border-radius:14px;background:#fff2c7}
+.knock b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.knock button{padding:8px 12px;border-radius:18px;font-size:14px}
+.knock .letIn,.talkJoin,.talkMute{background:var(--ink);color:white}
+.knock .deny,.talkLeave{background:#ffebe1;color:#a4332a}
+#voiceBar,#dialogVoice{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding-top:8px;grid-column:1/-1;line-height:1.2;flex-wrap:wrap}
+#voiceBar button,#dialogVoice button{font-weight:800;font-size:14px;white-space:nowrap;min-height:36px;padding:0 13px;gap:6px;border-radius:25px;box-shadow:0 2px 0 #093f2833}
+#voiceBar button svg,#dialogVoice button svg{height:18px;width:18px;stroke-width:2.25}
+.talkLeave svg{stroke-width:1.7}
+.talkMute.off{background:#fff0c6;color:#853e00}
+.talkHint{color:#254932;font-weight:800;font-size:13px;text-align:center;min-width:0;flex:0 1 auto;max-width:100%}
+.talkHint:empty{display:none}
+#voiceBar .talkSound,#dialogVoice .talkSound{background:#fff;color:var(--ink)}
+#voiceBar button:disabled,#dialogVoice button:disabled{opacity:.55}
+#dialogVoice{padding-top:13px}
+#window p.voiceTip{font-size:14px;margin-top:12px}
+@media(max-aspect-ratio:11/10){#voiceBar{padding-top:1px}}
+@media(max-height:735px) and (min-aspect-ratio:11/10){#voiceBar{padding-top:6px;gap:4px;min-height:34px}#voiceBar button{font-size:12px;padding:0 9px;min-height:30px}#voiceBar .talkHint{font-size:12px}}
 
 </style>
 </head>
@@ -615,6 +637,9 @@ body.joined .token.option{cursor:pointer}
 <symbol id="spark" viewBox="0 0 32 40"><path d="M16 0C19 13 21 17 32 20C21 23 19 27 16 40C13 27 11 23 0 20C11 17 13 13 16 0" fill="currentColor" stroke="none"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
 <symbol id="tiles" viewBox="0 0 28 28"><g stroke="none"><rect x="1" y="1" width="12" height="12" rx="3" fill="#37c57c"/><rect x="15" y="1" width="12" height="12" rx="3" fill="#ffcb35"/><rect x="15" y="15" width="12" height="12" rx="3" fill="#468bff"/><rect x="1" y="15" width="12" height="12" rx="3" fill="#fc584d"/></g></symbol>
+<symbol id="micOn" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></symbol>
+<symbol id="micOff" viewBox="0 0 24 24"><path d="M15 9V5a3 3 0 0 0-6 0M9 9v3a3 3 0 0 0 5 2M5 10v2a7 7 0 0 0 12 5M19 13v-3M12 19v3M9 22h6M2 2l20 20"/></symbol>
+<symbol id="hang" viewBox="0 0 24 24"><path d="M2 13q10-10 20 0l-2 4-4-2v-3q-4-2-8 0v3l-4 2z"/></symbol>
 <symbol id="friendsIcon" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><path d="M1.5 20v-1.5c0-6 13-6 13 0V20M16 5a3.4 3.4 0 0 1 0 6.5M18 14c3 1 4 2.4 4 5"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4v-1H3v12h1"/></symbol><symbol id="chain" viewBox="0 0 24 24"><path d="M9 15l6-6M6 11l-2 2c-5 5 2 12 7 7l2-2m-2-12 2-2c5-5 12 2 7 7l-2 2"/></symbol></defs></svg>
 <div class="paper" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
 <header>
@@ -653,7 +678,7 @@ body.joined .token.option{cursor:pointer}
 </div>
 </section></div>
 <div id="goal"><svg><use href="#trophy"/></svg><span></span></div>
-</aside>
+<div hidden id="voiceBar" aria-label="Voice chat"></div></aside>
 </main>
 <dialog id="modal" aria-labelledby="title"><div id="window"></div></dialog>
 <div id="confetti" aria-hidden="true"></div>
@@ -1547,7 +1572,7 @@ function help(){
  ['star','<strong>Stars are safe.</strong> On other shared squares, land on rivals to send them to base. Rolling a six or making a capture earns one extra turn.'],
  ['trophy','<strong>Follow your colour</strong> into the centre after one lap. You need an exact roll to finish.']
  ];
- rules.push(['friendsIcon','<strong>Play online.</strong> Create a room, share the code and start once your friends are seated. Return with the same browser to reclaim your colour.']);rules.push(['eye','Switch between a tilted table and an overhead view. Use the fast-forward button for quicker turns.']);
+ rules.push(['friendsIcon','<strong>Play online.</strong> Share a four-digit code, admit friends and start. Tap Join voice to talk. Use headphones to reduce echo. Return with the same browser to reclaim your colour.']);rules.push(['eye','Switch between a tilted table and an overhead view. Use the fast-forward button for quicker turns.']);
  openBox('<h2 id="title">'+(race?'Snakes &amp; Ladders':'Ludo')+'</h2><p>'+(race?'Be the first to reach 100.':'Bring '+game.goal+' pawn'+(game.goal>1?'s':'')+' home first.')+'</p><div class="rules">'+rules.map(([s,t])=>'<div>'+icon(s)+'<p>'+t+'</p></div>').join('')+'</div><button class="primary" id="ok">Got it</button>');$('#ok').onclick=()=>modal.close()
 }
 function configure(){
@@ -1656,6 +1681,201 @@ function decodeMatch(room,tape){
  return s
 }
 
+// Audio travels on one WebRTC connection per pair. Only setup messages go to Firebase.
+const voiceId=()=>randomChars(12,'abcdefghjklmnpqrstuvwxyz23456789');
+function voiceUI(){
+ const o=net,show=!!(o&&o.room.play&&o.shown),bar=$('#voiceBar');
+ bar.hidden=!show;$('#goal').hidden=show;
+ if(!show){bar.replaceChildren();delete bar.dataset.last;bar.onclick=null;return}
+ const v=o.voice,peers=v?[...v.peers.values()]:[];
+ const people=peers.filter(p=>p.connected).length;
+ const blocked=peers.some(p=>p.blocked);
+ let hint=o.voiceNote||'',buttons='';
+ if(o.askMic){
+  hint='Waiting for mic';buttons='<button class="talkLeave">Cancel</button>'
+ }else if(!v){
+  buttons='<button class="talkJoin" '+(!o.connected?'disabled':'')+'>'+icon('micOn')+'Join voice</button>';
+  if(!hint)hint='Mic off'
+ }else{
+  if(!hint)hint=peers.some(p=>p.failed)?'Call failed · retry':!peers.length?'Waiting for friends':people===peers.length?(people+1)+' in voice':'Connecting…';
+  buttons='<button class="talkMute'+(v.muted?' off':'')+'" aria-pressed="'+v.muted+'">'+icon(v.muted?'micOff':'micOn')+(v.muted?'Unmute':'Mute')+'</button>';
+  buttons+='<button class="talkLeave" title="Leave voice" aria-label="Leave voice">'+icon('hang')+'Leave</button>';
+  if(blocked)buttons+='<button class="talkSound">Play audio</button>';
+  if(peers.some(p=>p.failed))buttons+='<button class="talkRetry">Retry</button>'
+ }
+ const content=buttons+'<span class="talkHint" aria-live="polite">'+html(hint)+'</span>';
+ for(const b of [bar,$('#dialogVoice')]){
+  if(!b||b.dataset.last===content)continue;
+  b.dataset.last=content;b.innerHTML=content;
+  b.onclick=e=>{
+   const t=e.target.closest('button');if(!t||net!==o)return;
+   if(t.matches('.talkJoin'))explainVoice(o);
+   if(t.matches('.talkLeave'))stopVoice(o);
+   if(t.matches('.talkMute')&&v&&o.voice===v){
+    v.muted=!v.muted;v.stream.getAudioTracks().forEach(track=>track.enabled=!v.muted);
+    o.db.set(o.db.ref(v.selfPath+'/muted'),v.muted).catch(()=>{if(o.voice===v)stopVoice(o,'Join again to reconnect')});voiceUI()
+   }
+   if(t.matches('.talkSound'))peers.forEach(p=>playVoice(p));
+   if(t.matches('.talkRetry')){stopVoice(o);explainVoice(o)}
+  }
+ }
+ if(modal.open&&$('#rlist'))paintRoster()
+}
+function explainVoice(o){
+ if(o.voice||o.askMic||!o.connected||net!==o)return;
+ openBox(eyebrow()+'<h2 id="title">Join voice chat?</h2><p>Talk to players in this match. Allow microphone access when your browser asks. You can mute or leave the call at any time.</p><p class="voiceTip">Audio goes directly between devices. Other callers may see your network address. The game does not record audio. Some networks block direct calls.</p><button id="talkStart" class="primary">Turn on microphone</button><button id="talkSkip" class="plain">Play without voice</button>');
+ $('#talkStart').onclick=()=>{modal.close();startVoice(o)};
+ $('#talkSkip').onclick=()=>modal.close()
+}
+function endStream(stream){stream?.getTracks().forEach(t=>{t.onended=null;t.stop()})}
+function stopVoice(o,note=''){
+ const v=o.voice;o.askMic=null;o.voice=null;o.voiceNote=note;
+ if(v){
+  endStream(v.stream);v.stop?.();
+  for(let p of v.peers.values())disposePeer(p);
+  v.peers.clear();
+  for(let ref of [v.selfRef,v.linksRef])o.db.remove(ref).then(()=>o.db.drop(ref).cancel()).catch(()=>{})
+ }
+ if(net===o)voiceUI()
+}
+async function startVoice(o){
+ if(o!==net||!o.connected||!o.room.play||o.voice||o.askMic)return;
+ if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return stopVoice(o,'Open in Chrome or Safari');
+ const key={};o.askMic=key;o.voiceNote='';voiceUI();
+ let stream;
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  if(o!==net||key!==o.askMic||!o.connected){endStream(stream);return}
+  const sid=voiceId(),db=o.db,selfPath='talk/'+o.code+'/'+o.uid+'/'+sid,linksPath='links/'+o.code+'/'+o.uid+'/'+sid;
+  const v={o,db,stream,sid,peers:new Map(),muted:false,selfPath,linksPath,selfRef:db.ref(selfPath),linksRef:db.ref(linksPath)};
+  o.voice=v;
+  stream.getAudioTracks()[0].onended=()=>{if(o.voice===v)stopVoice(o,'Mic disconnected')};
+  await timed(Promise.all([db.drop(v.selfRef).remove(),db.drop(v.linksRef).remove()]),12000);
+  if(v!==o.voice)return;
+  await timed(db.set(v.selfRef,{muted:false,since:db.time()}),12000);
+  if(v!==o.voice){db.remove(v.selfRef).catch(()=>{});return}
+  o.askMic=null;
+  v.stop=db.watch(db.ref('talk/'+o.code),s=>voiceMembers(v,s.val()||{}),()=>{if(o.voice===v)stopVoice(o,'Voice disconnected')});
+  voiceUI()
+ }catch(e){
+  if(o.askMic!==key)return;
+  endStream(stream);
+  stopVoice(o,e.name==='NotAllowedError'?'Allow mic in site settings':e.name==='NotFoundError'?'No microphone found':stream?'Voice unavailable · retry':'Check your microphone')
+ }
+}
+function newest(sessions){
+ return Object.entries(sessions||{}).sort((a,b)=>b[1].since-a[1].since||b[0].localeCompare(a[0]))[0]
+}
+function voiceMembers(v,members){
+ const o=v.o;if(o.voice!==v)return;
+ const self=newest(members[o.uid]);
+ if(!self||self[0]!==v.sid)return stopVoice(o,self?'Voice open in another tab':'Voice disconnected');
+ for(const seat of Object.values(o.room.seats)){
+  const id=seat.id;if(id===o.uid)continue;
+  let p=v.peers.get(id),record=newest(members[id]);
+  if(p&&p.sid!==record?.[0]){disposePeer(p);v.peers.delete(id);p=null}
+  if(!record)continue;
+  if(!p){
+   const sid=record[0];
+   p={v,id,sid,caller:o.uid<id,connected:false,failures:0,queue:Promise.resolve(),path:v.linksPath+'/'+id};
+   v.peers.set(id,p);
+   const incoming='links/'+o.code+'/'+id+'/'+sid+'/'+o.uid;
+   p.stop=v.db.watch(v.db.ref(incoming),s=>{const packet=s.val();if(packet?.to===v.sid)serial(p,()=>receiveVoice(p,packet))},()=>failPeer(p));
+   if(p.caller)serial(p,()=>offerVoice(p))
+  }
+  p.muted=record[1].muted
+ }
+ voiceUI()
+}
+function existsPeer(p){return !p.closed&&p.v.o.voice===p.v}
+function serial(p,fn){
+ p.queue=p.queue.then(()=>existsPeer(p)&&fn()).catch(()=>{if(existsPeer(p))failPeer(p)})
+}
+function clearPeer(p){
+ clearTimeout(p.timeout);clearTimeout(p.retry);
+ const pc=p.pc;p.pc=null;
+ if(pc){pc.onconnectionstatechange=pc.oniceconnectionstatechange=pc.onicecandidate=pc.ontrack=null;pc.close()}
+ if(p.audio){p.audio.pause();p.audio.srcObject=null;p.audio.remove();p.audio=null}
+ p.blocked=p.connected=false;
+}
+function disposePeer(p){
+ p.closed=true;p.stop?.();clearPeer(p);
+ if(p.v.o.voice===p.v)p.v.db.remove(p.v.db.ref(p.path)).catch(()=>{})
+}
+function failPeer(p){
+ if(!existsPeer(p)||p.retrying)return;
+ clearPeer(p);p.failed=true;p.retrying=true;voiceUI();
+ if(p.caller&&p.failures++<2)p.retry=setTimeout(()=>{p.retrying=false;serial(p,()=>offerVoice(p))},1500*p.failures)
+}
+async function playVoice(p){
+ const audio=p.audio;if(!audio)return;
+ try{await audio.play();if(p.audio===audio)p.blocked=false}catch{if(p.audio===audio)p.blocked=true}
+ if(existsPeer(p))voiceUI()
+}
+function preparePeer(p,token){
+ clearPeer(p);p.token=token;p.sent=false;p.buffer=[];p.seen=new Set();p.failed=p.retrying=false;p.n=0;
+ const pc=p.pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]});
+ const current=()=>p.pc===pc&&existsPeer(p);
+ pc.onicecandidate=e=>{
+  if(!current()||!e.candidate)return;
+  const ice=JSON.stringify(e.candidate.toJSON());
+  if(p.sent)sendIce(p,ice,pc);else p.buffer.push(ice)
+ };
+ pc.ontrack=e=>{
+  if(!current()||e.track.kind!=='audio')return;
+  if(!p.audio){p.audio=document.createElement('audio');p.audio.autoplay=true;p.audio.hidden=true;p.audio.setAttribute('playsinline','');document.body.append(p.audio)}
+  p.audio.srcObject=e.streams[0]||new MediaStream([e.track]);playVoice(p)
+ };
+ const monitor=()=>{
+  if(!current())return;
+  const state=pc.connectionState||pc.iceConnectionState;
+  if(state==='connected'||state==='completed'){clearTimeout(p.timeout);p.connected=true;p.failures=0;p.failed=false}
+  if(state==='failed'){failPeer(p);return}
+  if(state==='disconnected'){p.connected=false;clearTimeout(p.timeout);p.timeout=setTimeout(()=>{if(current()&&!p.connected)failPeer(p)},8000)}
+  voiceUI()
+ };
+ pc.onconnectionstatechange=pc.oniceconnectionstatechange=monitor;
+ pc.addTrack(p.v.stream.getAudioTracks()[0],p.v.stream);
+ p.timeout=setTimeout(()=>{if(current()&&!p.connected)failPeer(p)},22000);
+ return pc
+}
+function sendIce(p,ice,pc){
+ if(p.n>=64||p.pc!==pc||!existsPeer(p))return;
+ p.v.db.set(p.v.db.ref(p.path+'/ice/'+p.n++),ice).catch(()=>{if(p.pc===pc)failPeer(p)})
+}
+async function sendDescription(p,pc,description){
+ if(p.pc!==pc||!existsPeer(p))return;
+ await pc.setLocalDescription(description);
+ if(p.pc!==pc||!existsPeer(p))return;
+ await p.v.db.set(p.v.db.ref(p.path),{to:p.sid,token:p.token,type:description.type,sdp:description.sdp});
+ if(p.pc!==pc||!existsPeer(p))return;
+ p.sent=true;for(let candidate of p.buffer)sendIce(p,candidate,pc);p.buffer=[]
+}
+async function offerVoice(p){
+ const pc=preparePeer(p,voiceId());await sendDescription(p,pc,await pc.createOffer())
+}
+async function receiveVoice(p,data){
+ let pc=p.pc;
+ if(p.caller){
+  if(!pc||data.token!==p.token||data.type!=='answer')return;
+  if(!pc.remoteDescription)await pc.setRemoteDescription({type:'answer',sdp:data.sdp})
+ }else{
+  if(data.type!=='offer')return;
+  if(data.token!==p.token){
+   pc=preparePeer(p,data.token);
+   await pc.setRemoteDescription({type:'offer',sdp:data.sdp});
+   if(!existsPeer(p)||p.pc!==pc)return;
+   await sendDescription(p,pc,await pc.createAnswer())
+  }
+ }
+ if(!pc||pc!==p.pc||!existsPeer(p))return;
+ for(const ice of Object.values(data.ice||{})){
+  if(p.seen.has(ice))continue;p.seen.add(ice);
+  try{await pc.addIceCandidate(JSON.parse(ice))}catch{}
+ }
+}
+window.addEventListener('pagehide',()=>{if(net)stopVoice(net)});
+
 let net=null,servicePromise=null,working=false;
 const friendBtn=$('#friends'),chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',nickKey='gamebox.guest.v1',previousKey=()=>baseKey+'.recent.'+roomKind();
 const roomKind=()=>race?'snakes':'ludo',roomTitle=()=>race?'Snakes &amp; Ladders':'Ludo';
@@ -1663,7 +1883,7 @@ const randomChars=(n,alphabet=chars)=>Array.from(crypto.getRandomValues(new Uint
 const getItem=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const putItem=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch{}};
 const tidyCode=s=>s.trim().toUpperCase().replace(/[\s-]/g,'');
-const niceCode=s=>s.slice(0,5)+' '+s.slice(5);
+const niceCode=s=>isPin(s)?s:s.slice(0,5)+' '+s.slice(5);
 const nameOK=s=>s.replace(/[<>\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,9);
 const activeRoom=()=>net&&net.room?.play;
 function netFail(s){
@@ -1677,7 +1897,7 @@ const blockClose=()=>{$('#window .close').hidden=true};
 function updateEntry(join,code){
  $('#createTab').setAttribute('aria-pressed',String(!join));$('#joinTab').setAttribute('aria-pressed',String(join));
  $('#codeLabel').hidden=!join;$('#joinCode').required=join;
- if(code)$('#joinCode').value=niceCode(code);
+ if(code){if(!isPin(code))$('#joinCode').maxLength=12;$('#joinCode').value=niceCode(code)}
  $('#enterRoom').textContent=join?'Join room':'Create room';
  $('#netform').dataset.mode=join?'join':'create';
  netFail('');
@@ -1689,10 +1909,10 @@ function onlineMenu(code='',reason=''){
  openBox(eyebrow()+'<h2 id="title">Play online</h2><p>Play together on 2–4 devices. Use a nickname your friends will recognise.</p>'+
  '<div class="nswitch"><button id="createTab">Create room</button><button id="joinTab">Join room</button></div>'+
  '<form class="netform" id="netform"><label>Nickname<input id="guest" maxlength="9" autocomplete="nickname" placeholder="Your name" required></label>'+
- '<label id="codeLabel">Private room code<input id="joinCode" spellcheck="false" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="Enter 10 characters"></label>'+
+ '<label id="codeLabel">Private room code<input id="joinCode" spellcheck="false" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="4 digits"></label>'+
  '<button class="primary" id="enterRoom" type="submit"></button></form>'+errBox+
  (prev&&!code?'<button class="mini" id="recent">Rejoin '+html(niceCode(prev))+'</button>':'')+
- '<p class="fine">No sign-up needed. Share the code only with friends. Rooms are playable for 24 hours.</p>');
+ '<p class="fine">Only the host can admit players. Rooms last 24 hours. Voice chat is optional once play starts.</p>');
  $('#guest').value=getItem(nickKey);updateEntry(!!code,code);netFail(reason);
  $('#joinTab').onclick=()=>{updateEntry(true);$('#joinCode').focus()};
  $('#createTab').onclick=()=>updateEntry(false);
@@ -1700,7 +1920,7 @@ function onlineMenu(code='',reason=''){
   e.preventDefault();const join=$('#netform').dataset.mode==='join';
   const name=nameOK($('#guest').value),id=tidyCode($('#joinCode').value);
   if(!name||name.toLowerCase()==='you')return netFail('Use a nickname other than “You”.');
-  if(join&&!/^[A-HJ-NP-Z2-9]{10}$/.test(id))return netFail('Use all 10 characters of the room code.');
+  if(join&&!isPin(id)&&!(code&&id===code&&/^[A-HJ-NP-Z2-9]{10}$/.test(id)))return netFail('Enter the four digits from the host.');
   connectRoom(join?id:'',name,false)
  };
  if($('#recent'))$('#recent').onclick=()=>connectRoom(prev,'',true)
@@ -1722,7 +1942,7 @@ function timed(promise,ms=30000){
  let timer;return Promise.race([promise,new Promise((_,no)=>{timer=setTimeout(()=>no(problem('Connection timed out. Check your internet and try again.')),ms)})]).finally(()=>clearTimeout(timer))
 }
 async function service(){
- if(!servicePromise)servicePromise=import('../rooms-v1.js').then(m=>m.openService()).catch(e=>{servicePromise=null;throw e});
+ if(!servicePromise)servicePromise=import('../rooms-v2.js').then(m=>m.openService()).catch(e=>{servicePromise=null;throw e});
  return timed(servicePromise)
 }
 const mySeat=(r,id)=>seatKeys.findIndex(c=>r?.seats[c]?.id===id);
@@ -1732,46 +1952,128 @@ const roomUrl=(code,kind=roomKind())=>{
  u.search='';u.hash='room='+code;return u.href;
 };
 function setHash(code){const u=new URL(location.href);u.hash=code?'room='+code:'';history.replaceState(null,'',u.href)}
-async function connectRoom(code,name,resume){
+const isPin=s=>/^[0-9]{4}$/.test(s);
+const denied=e=>/permission|denied/i.test(String(e.code)+e.message);
+function makePin(){
+ let n;do{n=crypto.getRandomValues(new Uint16Array(1))[0]}while(n>=63000);
+ return String(n%9000+1000)
+}
+async function reservePin(db,code,room){
+ const pinRef=db.ref('rooms/'+code+'/pin');
+ for(let i=0;i<12;i++){
+  let pin=i===0&&room.pin?room.pin:makePin();
+  const key=db.ref('pins/'+pin);
+  if(room.pin!==pin){
+   try{await timed(db.set(pinRef,pin))}
+   catch(e){
+    if(!denied(e))throw e;
+    const saved=(await timed(db.get(pinRef))).val();
+    if(isPin(saved)&&(await timed(db.get(db.ref('pins/'+saved)))).val()===code)return saved;
+    throw e
+   }
+  }
+  try{
+   if((await timed(db.get(key))).val()!==code)await timed(db.set(key,code));
+   return pin
+  }catch(e){if(!denied(e))throw e}
+ }
+ throw problem('No free room number was found. Please try again.')
+}
+async function askHost(db,code,nickname,pin){
+ const key=db.ref('rooms/'+code+'/requests/'+db.uid);
+ openBox(eyebrow()+'<h2 id="title">Waiting for the host</h2><p>We’ll join you to room <strong>'+html(pin)+'</strong> when the host admits you.</p><button id="cancelKnock" class="plain">Cancel request</button>');
+ blockClose();
+ const disconnect=db.drop(key);let stop,timeout,ended=false;
+ try{
+  await timed(disconnect.remove());
+  try{await timed(db.set(key,nickname))}catch(e){
+   if(denied(e))throw problem('Room unavailable. It may be full, expired or already playing.');
+   throw e
+  }
+  await new Promise((resolve,reject)=>{
+   const finish=error=>{if(ended)return;ended=true;error?reject(error):resolve()};
+   $('#cancelKnock').onclick=()=>finish(problem('Request cancelled.'));
+   timeout=setTimeout(()=>finish(problem('No response from the host. Ask them to open the lobby and try again.')),120000);
+   stop=db.watch(key,s=>{if(!s.exists())finish()},finish)
+  })
+ }finally{
+  clearTimeout(timeout);stop?.();db.remove(key).then(()=>disconnect.cancel()).catch(()=>{})
+ }
+}
+function showRequests(){
+ const o=net,box=$('#requests');
+ if(!o||!box)return;
+ box.replaceChildren();
+ if(o.seat!==0||o.room.play)return;
+ for(const [uid,raw] of Object.entries(o.room.requests||{})){
+  if(mySeat(o.room,uid)>=0)continue;
+  const row=document.createElement('div');row.className='knock';
+  row.innerHTML='<b>'+html(nameOK(raw))+'</b><button class="letIn">Admit</button><button class="deny">Decline</button>';
+  const slot=seatKeys.find(c=>!o.room.seats[c]);
+  const yes=row.querySelector('.letIn'),no=row.querySelector('.deny');
+  yes.disabled=!slot||!o.connected||o.admitting;no.disabled=!o.connected||o.admitting;
+  async function decide(accept){
+   if(o!==net||o.admitting)return;
+   o.admitting=true;paintRoster();
+   try{
+    const patch={['requests/'+uid]:null};
+    if(accept)patch['seats/'+slot]={id:uid,name:raw};
+    await o.db.update(o.ref,patch)
+   }catch(e){if(net===o)netFail('The request changed. Please check the lobby again.')}
+   finally{if(net===o){o.admitting=false;if($('#rlist'))paintRoster()}}
+  }
+  yes.onclick=()=>decide(true);no.onclick=()=>decide(false);box.append(row)
+ }
+}
+async function connectRoom(input,name,resume){
  if(working||net)return;
- working=true;waitScreen(code?'Joining room':'Creating room');
+ working=true;waitScreen(input?'Joining room':'Creating room');
+ let errorCode=input,created=null;
  try{
   const db=await service(),uid=db.uid;
-  let ref,room,seat;
-  if(!code){
+  let code=input,ref,room,seat;
+  if(!input){
    code=randomChars(10);ref=db.ref('rooms/'+code);
-   let data={born:db.time(),kind:roomKind(),seats:{r:{id:uid,name}}};
-   if((await timed(db.get(ref))).exists())throw problem('Code already used. Please create another room.');
-   await timed(db.set(ref,data));seat=0;room=data;
+   const data={born:db.time(),pin:makePin(),kind:roomKind(),seats:{r:{id:uid,name}}};
+   await timed(db.set(ref,data));created=()=>db.remove(ref).catch(()=>{});
+   data.pin=await reservePin(db,code,data);room=data;seat=0;
   }else{
-   ref=db.ref('rooms/'+code);room=(await timed(db.get(ref))).val();
-   if(!room){if(getItem(previousKey())===code)putItem(previousKey(),'');throw problem('Room not found. Check the code or ask the host for a new one.')}
-   if(room.kind!==roomKind()){
-    if(!dual){if(name)putItem(nickKey,name);location.assign(roomUrl(code,room.kind));return}
-    race=room.kind==='snakes';loadFace();waitScreen('Joining room')
+   if(isPin(input)){
+    code=(await timed(db.get(db.ref('pins/'+input)))).val();
+    if(!code){if(getItem(previousKey())===input)putItem(previousKey(),'');throw problem('Room not found. Check the four digits.')}
    }
+   if(!/^[A-HJ-NP-Z2-9]{10}$/.test(code))throw problem('Invalid invitation.');
+   ref=db.ref('rooms/'+code);
+   const read=async()=>{try{return (await timed(db.get(ref))).val()}catch(e){if(!denied(e))throw e;return undefined}};
+   room=await read();
+   if(room===null){if(getItem(previousKey())===input)putItem(previousKey(),'');throw problem('Room not found. Ask the host for a new code.')}
    seat=mySeat(room,uid);
    if(seat<0&&resume){
-    working=false;onlineMenu(code,room.play?'The game has started. Reopen on the original device.':'');return
+    working=false;onlineMenu(input,'');return
    }
-   if(seat===-1){
-    if(room.play)throw problem('This match has started. Only its original players can rejoin.');
-    for(let i=1;i<=3;i++){
-     if(room.seats[seats[i]])continue;
-     let child=db.ref('rooms/'+code+'/seats/'+seats[i]);
-     try{await timed(db.set(child,{id:uid,name}));seat=i;break}
-     catch(e){if(!/permission/i.test(String(e.code)+e.message))throw e}
-    }
-    if(seat<0)throw problem('The room is full or the host has started the match.');
-    room=(await timed(db.get(ref))).val();
+   if(seat<0){
+    if(room&&!room.pin){
+     for(let i=1;i<4;i++){
+      if(room.seats[seats[i]])continue;
+      try{await timed(db.set(db.ref('rooms/'+code+'/seats/'+seats[i]),{id:uid,name}));break}
+      catch(e){if(!denied(e))throw e}
+     }
+    }else await askHost(db,code,name,input);
+    room=await read();seat=mySeat(room,uid);
+    if(seat<0)throw problem('Request declined or room closed. Confirm your nickname with the host.')
+   }
+   if(seat===0)room.pin=await reservePin(db,code,room);
+   if(room.kind!==roomKind()){
+    if(!dual){if(name)putItem(nickKey,name);location.assign(roomUrl(room.pin||code,room.kind));return}
+    race=room.kind==='snakes';loadFace();waitScreen('Joining room')
    }
   }
   if(!room||mySeat(room,uid)!==seat)throw problem('The host closed this room.');
   if(name)putItem(nickKey,name);
-  putItem(previousKey(),code);setHash(code);working=false;
-  attachRoom({db,ref,code,uid,seat,room,stops:[],online:{},connected:false,busy:false,anim:false,shown:null});
+  const pin=room.pin||code;putItem(previousKey(),pin);setHash(pin);working=false;created=null;
+  attachRoom({db,ref,code,pin,uid,seat,room,stops:[],online:{},connected:false,busy:false,anim:false,shown:null});
  }catch(e){
-  working=false;if(net)detach(false);setHash('');onlineMenu(code||'',mapError(e))
+  created?.();working=false;if(net)detach(false);setHash('');onlineMenu(errorCode,mapError(e))
  }
 }
 function attachRoom(o){
@@ -1782,10 +2084,10 @@ function attachRoom(o){
  const listen=(path,fn,fail=()=>{})=>o.stops.push(o.db.watch(path,s=>{if(net===o)fn(s.val())},e=>{if(net===o&&!o.leaving)fail(e)}));
  listen(o.ref,r=>{
   if(o.leaving)return;if(!r||mySeat(r,o.uid)!==o.seat)return disconnectedRoom('This room was closed or your seat is no longer available.');
-  o.room=r;syncRoom(o);
+  if(r.pin&&o.pin!==r.pin){o.pin=r.pin;putItem(previousKey(),r.pin);setHash(r.pin);if($('#copyCode'))$('#copyCode').innerHTML=r.pin+' '+icon('copy')}o.room=r;syncRoom(o);
  },()=>disconnectedRoom('The room expired or is no longer available.'));
  listen(o.db.ref('.info/connected'),async v=>{
-  o.connected=!!v;document.body.classList.toggle('connected',!!v);
+  if(!v&&(o.voice||o.askMic))stopVoice(o,'Voice stopped. Rejoin when online.');o.connected=!!v;document.body.classList.toggle('connected',!!v);
   updateRoomUI();
   if(v){
    try{
@@ -1802,17 +2104,17 @@ function disconnectedRoom(msg){
 }
 function detach(forget){
  const o=net;if(!o)return;
- net=null;revision++;clearInterval(o.timeId);o.stops.forEach(fn=>fn());
+ stopVoice(o);net=null;revision++;clearInterval(o.timeId);o.stops.forEach(fn=>fn());
  o.db.remove(o.line).then(()=>o.db.drop(o.line).cancel()).catch(()=>{});
  if(forget)putItem(previousKey(),'');
  setHash('');document.body.classList.remove('joined','connected');
- friendBtn.querySelector('b').textContent='Play online';friendBtn.setAttribute('aria-label','Play online');
+ voiceUI();friendBtn.querySelector('b').textContent='Play online';friendBtn.setAttribute('aria-label','Play online');
  $('#confetti').innerHTML='';loadFace()
 }
 function updateRoomUI(){
  if(!net)return;
  if(modal.open&&$('#rlist'))paintRoster();
- if(net.shown&&net.room.play)display()
+ if(net.shown&&net.room.play)display();voiceUI()
 }
 function playStamp(s,t,round){return {s:s.phase,a:seats[s.active],t,round}}
 function samePlay(a,b){return a&&b&&a.t===b.t&&a.round===b.round&&a.a===b.a&&a.s===b.s}
@@ -1830,7 +2132,7 @@ async function submit(o,past,next){
  finally{if(net===o){o.busy=false;updateRoomUI()}}
 }
 function startOnline(){
- const o=net;if(!o||o.seat!==0||Object.keys(o.room.seats).length<2||o.room.play&&o.room.play.s!=='done')return;
+ const o=net;if(!o||o.seat!==0||o.admitting||Object.keys(o.room.seats).length<2||o.room.play&&o.room.play.s!=='done')return;
  submit(o,o.room.play,{t:'X',s:'ready',a:'r',round:(o.room.play?.round||0)+1})
 }
 function rollValue(){let n;do{n=crypto.getRandomValues(new Uint8Array(1))[0]}while(n>=252);return n%6+1}
@@ -1846,21 +2148,22 @@ function roomDetails(){
  const o=net;if(!o)return;
  const p=o.room.play,lobby=!p,done=p?.s==='done',host=o.seat===0;
  openBox(eyebrow()+'<h2 id="title">'+(lobby?'Invite friends':done?(p.a===seats[o.seat]?'You win!':html(o.room.seats[p.a].name)+' wins!'):'Your room')+'</h2>'+
- '<p>'+(lobby?'Share the code or invite link. Once the match starts, seats are locked.':done?'Round '+p.round+' finished in '+game.turns+' rolls.':'You’re '+colours[o.seat].toLowerCase()+'. Rejoin on this browser with the same code.')+'</p>'+
- '<div class="roombox"><button class="digits" id="copyCode" aria-label="Copy room code">'+niceCode(o.code)+' '+icon('copy')+'</button>'+
+ '<p>'+(lobby?'Share your code. Admit only friends you recognise. Seats lock when the match starts.':done?'Round '+p.round+' finished in '+game.turns+' rolls.':'You’re '+colours[o.seat].toLowerCase()+'. Rejoin on this browser with the same code.')+'</p>'+
+ '<div class="roombox"><button class="digits" id="copyCode" aria-label="Copy room code">'+niceCode(o.pin)+' '+icon('copy')+'</button>'+
  '<button class="copyInvite" id="invite">'+icon('chain')+' Copy invite link</button><input aria-label="Invite" class="netcopy" readonly hidden></div>'+
- '<div class="rtitle" id="rtitle"></div><div id="rlist" class="rlist"></div>'+errBox+
+ '<div id="requests" aria-live="polite"></div><div class="rtitle" id="rtitle"></div><div id="rlist" class="rlist"></div>'+errBox+
  '<button class="primary" id="roomStart"></button>'+
  '<div class="roomActions"><button id="netExit">'+(lobby&&!host?'Leave room':'Back to local play')+'</button>'+(host?'<button id="netEnd" class="danger">Close room</button>':'')+'</div>');
  if(lobby)blockClose();
- $('#copyCode').onclick=()=>copyInvite(o.code,'Code copied');
- $('#invite').onclick=()=>copyInvite(roomUrl(o.code),'Link copied');
+ $('#copyCode').onclick=()=>copyInvite(o.pin,'Code copied');
+ $('#invite').onclick=()=>copyInvite(roomUrl(o.pin),'Link copied');
  $('#roomStart').onclick=()=>{if(lobby||done)startOnline();else modal.close()};
  $('#netExit').onclick=()=>{
   if(!lobby||host){detach(false);return}
   leaveRoom(false)
  };
  if(host)$('#netEnd').onclick=()=>confirmClose();
+ if(p){$('#rlist').insertAdjacentHTML('afterend','<div id="dialogVoice"></div>');voiceUI()}
  paintRoster()
 }
 async function copyInvite(text,tip){
@@ -1879,22 +2182,22 @@ async function leaveRoom(close){
  o.busy=true;o.leaving=true;
  try{
   await o.db.remove(close?o.ref:o.db.ref('rooms/'+o.code+'/seats/'+seats[o.seat]));
-  if(net===o)detach(true)
+  if(close&&isPin(o.pin))o.db.remove(o.db.ref('pins/'+o.pin)).catch(()=>{});if(net===o)detach(true)
  }catch(e){if(net===o){o.busy=false;o.leaving=false;roomDetails();netFail('The room changed. Please try again.')}}
 }
 function present(o,player){return !!player&&(player.id===o.uid?o.connected:!!o.online[player.id])}
 function paintRoster(){
  const o=net,p=o.room.play,host=o.seat===0,count=Object.keys(o.room.seats).length;
- let ready=0;
+ showRequests();let ready=0;
  $('#rlist').innerHTML=seatKeys.map((c,i)=>{
-  const seat=o.room.seats[c],available=present(o,seat);
+  const seat=o.room.seats[c],available=present(o,seat),mic=seat&&o.voice?.peers.get(seat.id);
   if(available)ready++;
-  return '<div class="rseat '+(!seat?'empty':o.seat===i?'mine':'')+'">'+pawnSVG[i]+(seat?'<b>'+html(seat.name)+'</b><small>'+(o.seat===i?'You':'')+(i===0?(o.seat===i?' · Host':'Host'):'')+'</small><span class="'+(available?'hereNow':'')+'">'+(available?'Connected':'Away')+'</span>':(p?'Unused seat':'Open seat'))+'</div>'
+  return '<div class="rseat '+(!seat?'empty':o.seat===i?'mine':'')+'">'+pawnSVG[i]+(seat?'<b>'+html(seat.name)+'</b><small>'+(o.seat===i?'You':'')+(i===0?(o.seat===i?' · Host':'Host'):'')+'</small><span class="'+(available?'hereNow':'')+'">'+(available?mic?.connected?(mic.muted?'Muted':'In voice'):'Connected':'Away')+'</span>':(p?'Unused seat':'Open seat'))+'</div>'
  }).join('');
  $('#rtitle').innerHTML=(o.connected?'Players':'Reconnecting…')+'<b>'+ready+' connected · '+count+'/4 seated</b>';
  let start=$('#roomStart');
  if(p&&p.s!=='done'){start.disabled=false;start.textContent='Back to board';return}
- start.disabled=!host||count<2||!o.connected||ready<count||o.busy||o.anim;
+ start.disabled=!!o.admitting||!host||count<2||!o.connected||ready<count||o.busy||o.anim;
  start.textContent=!o.connected?'Reconnecting…':!host?p?'Waiting for a rematch':'Waiting for the host':count<2?'Waiting for friends':ready<count?'Waiting for players':o.busy?'Starting…':p?'Play again':'Start with '+count+' players'
 }
 function netPanel(){
@@ -1919,14 +2222,14 @@ function renderOnline(o,s,rebuild){
  const previous=game;
  game=s;message='';
  if(rebuild){
-  revision++;modal.close();resetSpin();react('Idle');camYaw=.67;
+  revision++;if(o.openRound!==o.shown.round){modal.close();o.openRound=o.shown.round}resetSpin();react('Idle');camYaw=.67;
   if(race)makeRace();else makeLudo()
  }else{
   if(race)racePlace();else{clearChoices();positionAll()}
  }
  if(s.phase==='choose'&&o.seat===s.active)showChoices(moves(active(),s.last));
  display();
- if(s.phase==='done'){
+ voiceUI();if(s.phase==='done'){
   if(previous.phase!=='done'||rebuild){celebrate();react('Celebrate')}
   roomDetails()
  }
@@ -1934,7 +2237,7 @@ function renderOnline(o,s,rebuild){
 function syncRoom(o){
  if(net!==o||o.leaving)return;
  const p=o.room.play;
- if(!p){if(!$('#rlist')&&!$('#confirmEnd'))roomDetails();else updateRoomUI();return}
+ if(!p){if((!modal.open||!$('#rlist'))&&!$('#confirmEnd'))roomDetails();else updateRoomUI();return}
  if(o.anim||samePlay(o.shown,p)){updateRoomUI();return}
  let target;
  try{target=decodeMatch(o.room,p.t);if(!samePlay(playStamp(target,p.t,p.round),p))throw Error('Invalid turn')}
@@ -1957,9 +2260,9 @@ function friendClick(){if(net)roomDetails();else onlineMenu()}
 friendBtn.onclick=friendClick;
 modal.addEventListener('cancel',e=>{if(working||net&&(!activeRoom()||$('#confirmEnd')))e.preventDefault()});
 function checkLink(){
- const id=location.hash.match(/^#room=([A-HJ-NP-Z2-9]{10})$/i)?.[1]?.toUpperCase();
+ const id=location.hash.match(/^#room=([0-9]{4}|[A-HJ-NP-Z2-9]{10})$/i)?.[1]?.toUpperCase();
  if(!id||working)return;
- if(net){setHash(net.code);roomDetails();return}
+ if(net){setHash(net.pin);roomDetails();return}
  connectRoom(id,'',true)
 }
 window.addEventListener('hashchange',checkLink);
