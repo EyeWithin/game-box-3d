@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ludo · 3D</title>
+<meta name="referrer" content="no-referrer"><title>Ludo · 3D</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffdf85">
 <!-- Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
@@ -535,6 +535,66 @@ body:not(.topDown) .token.option:hover svg{transform:scaleY(1.145) translateY(-5
 @media(hover:hover){.peek:hover{box-shadow:inset 0 0 0 .37cqw #ffffffca}}
 @media(max-width:650px){.number:not(.final){font-size:2.85cqw}.number.numLow{padding-top:6.72cqw}.number{padding-right:.33cqw;padding-left:.37cqw}}
 
+#friends{font-size:15px;padding:0 16px 0 13px;width:auto;background:var(--ink);color:white;gap:7px;white-space:nowrap}
+#friends svg{width:1.32em;height:1.32em}
+#friends b{font-weight:800}
+#friends em{display:none;font-style:normal}
+#friends .lamp{height:9px;width:9px;border-radius:50%;background:#ffbd56;display:none}
+.joined #friends .lamp{display:inline-block}
+.joined.connected #friends .lamp{background:#87f080}
+.joined #new,.joined #friends svg,.joined #friends em{display:none}
+.joined .tabs [aria-pressed=false]{opacity:.57}
+#friends:focus-visible{outline-color:#4a93fa}
+#window .eyeline{display:flex;align-items:center;gap:8px;color:#167359;font-size:14px;margin-bottom:9px;padding-right:28px}
+#window .eyeline svg{width:25px;height:25px}
+#window .netform{margin-top:17px;display:grid;gap:12px}
+.netform label{font-size:14px;display:grid;gap:6px}
+.netform input,.netcopy{background:#fff;width:100%;border:1.5px solid #dce4d6;border-radius:13px;padding:12px 14px;min-width:0;font-size:16px}
+#joinCode{letter-spacing:.13em;text-transform:uppercase}
+#joinCode::placeholder{text-transform:none;letter-spacing:0}
+#window .netform .primary{margin:6px 0 5px}
+#window .nswitch{display:flex;gap:4px;background:#f0f1e5;border-radius:15px;padding:4px;margin-top:18px}
+.nswitch button{flex:1;font-size:15px;border-radius:11px;height:40px;gap:6px}
+.nswitch [aria-pressed=true]{color:var(--ink);box-shadow:0 2px 7px #26422717;background:white}
+#window .fine{font-size:13px;color:#637367;text-align:center;margin-top:13px}
+#window .neterror:not(:empty){color:#9c312c;background:#fff0e9;margin-top:13px;padding:9px 12px;border-radius:9px;font-size:14px}
+#window .plain{font-size:15px;margin:16px auto 0;color:#22614e;gap:5px;text-decoration:underline;text-underline-offset:4px}
+#window .roombox{padding:16px 12px;background:#ebf6e7;border-radius:18px;margin:16px 0;text-align:center}
+#window .digits{margin:auto;letter-spacing:.09em;gap:12px;font:700 clamp(19px,6vw,27px) Poppins,sans-serif;user-select:text;line-height:1.4}
+#window .digits svg{width:19px;height:19px}
+#window .copyInvite{margin:10px auto 0;border:1px solid #bddcc9;border-radius:22px;background:white;gap:7px;font-size:14px;padding:8px 17px;color:#19563f}
+#window .copyInvite svg{width:17px;height:17px}
+#window .netcopy{padding:6px 9px;margin-top:10px}
+#window .rlist{display:grid;gap:6px}
+#window .rseat{display:flex;gap:9px;align-items:center;min-height:42px;padding:4px 10px;border-radius:12px;background:#f4f3e9}
+#window .rseat svg{width:30px;height:30px;flex-shrink:0}
+#window .rseat b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#window .rseat small{font-size:12px;font-weight:800;color:#526153}
+#window .rseat span{margin-left:auto;font-size:13px;color:#847d69;white-space:nowrap}
+#window .rseat span.hereNow{color:#087457}
+#window .rseat.mine{background:#e4f5e7;box-shadow:inset 0 0 0 2px #b3e3bd}
+#window .rseat.empty{background:transparent;border:1.5px dashed #dce1d5;color:#717d6b;font-size:14px}
+#window .rseat.empty svg{opacity:.38}
+#window .roomActions{display:flex;align-items:center;justify-content:space-around;gap:10px;margin-top:16px}
+#window .roomActions button{border-radius:12px;padding:7px 10px;font-size:14px}
+#window .danger{color:#a12c2b}
+#window .roomActions button:hover{background:#f5f4ea}
+#window .primary:disabled{background:#e6ebe0;color:#647262;box-shadow:0 3px #ced6c6}
+#window .rtitle{display:flex;align-items:center;gap:6px;font-size:13px;color:#36685a;margin:8px 0}
+#window .rtitle b{margin-left:auto}
+#window .mini{min-height:40px;padding:6px 12px;background:#edf3e8;border-radius:14px;margin-top:12px;width:100%;gap:7px}
+body.joined .token.option{cursor:pointer}
+@media(min-width:1180px){.duo .tabs{left:42%}}
+@media(min-width:1101px) and (max-width:1320px){.duo #new{font-size:0;padding:0;width:44px;gap:0}}
+@media(max-width:1100px){#friends{font-size:14px;padding:0 14px}#new{width:39px;padding:0;gap:0;font-size:0}}
+@media(max-width:960px) and (min-aspect-ratio:11/10){.duo nav{gap:6px}.duo h1{font-size:0}.duo h1 svg{height:32px;width:32px}.duo #friends{padding:0 10px;font-size:13px}.duo .tabs button{padding:0 10px;font-size:13px}.duo .tabs{gap:1px}}
+@media(max-aspect-ratio:11/10){#friends{padding:0 11px;gap:5px;font-size:14px}#new{width:clamp(32px,8.45vw,43px)}}
+@media(max-width:740px){#friends em{display:none}#friends b{font-size:0}#friends b:after{content:"Online";font-size:13px}.joined #friends b:after{content:"Room"}#friends{padding:0 10px!important}#friends svg{width:16px;height:16px}.duo h1,.single h1{font-size:0}.duo h1 svg,.single h1 svg{width:32px;height:32px}.single header,.duo header{gap:0;row-gap:10px}.single nav,.duo nav{gap:5px}}
+@media(max-width:740px) and (min-aspect-ratio:11/10){.duo h1,.duo #tilt{display:none}.duo header{padding-left:10px;padding-right:10px}.duo nav{gap:4px}.duo .tabs button{padding:0 7px;font-size:12px}.duo .tabs svg{display:none}.duo .tabs{margin:0}.duo #friends svg{display:none}.duo nav button,.duo #new{height:31px;width:31px}.duo nav #friends{width:auto}}
+@media(max-width:380px){nav #new{width:29px}nav #friends{padding:0 8px!important;gap:4px}#window .rseat{gap:6px}#window .rseat small{font-size:11px}}
+@media(max-width:335px){nav #friends svg{display:none}.duo h1 svg,.single h1 svg{width:24px;height:24px}#window .rseat span{font-size:11px}}
+@media(max-height:720px){#window .roombox{padding:10px;margin:10px 0}#window .rseat{min-height:34px}#window .rseat svg{width:25px;height:25px}#window #roomStart{margin-top:13px}}
+
 </style>
 </head>
 <body class="ludo single">
@@ -555,7 +615,7 @@ body:not(.topDown) .token.option:hover svg{transform:scaleY(1.145) translateY(-5
 <symbol id="spark" viewBox="0 0 32 40"><path d="M16 0C19 13 21 17 32 20C21 23 19 27 16 40C13 27 11 23 0 20C11 17 13 13 16 0" fill="currentColor" stroke="none"/></symbol>
 <symbol id="eye" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
 <symbol id="tiles" viewBox="0 0 28 28"><g stroke="none"><rect x="1" y="1" width="12" height="12" rx="3" fill="#37c57c"/><rect x="15" y="1" width="12" height="12" rx="3" fill="#ffcb35"/><rect x="15" y="15" width="12" height="12" rx="3" fill="#468bff"/><rect x="1" y="15" width="12" height="12" rx="3" fill="#fc584d"/></g></symbol>
-</defs></svg>
+<symbol id="friendsIcon" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><path d="M1.5 20v-1.5c0-6 13-6 13 0V20M16 5a3.4 3.4 0 0 1 0 6.5M18 14c3 1 4 2.4 4 5"/></symbol><symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4v-1H3v12h1"/></symbol><symbol id="chain" viewBox="0 0 24 24"><path d="M9 15l6-6M6 11l-2 2c-5 5 2 12 7 7l2-2m-2-12 2-2c5-5 12 2 7 7l-2 2"/></symbol></defs></svg>
 <div class="paper" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
 <header>
 <h1><svg><use href="#die"/></svg>Ludo</h1>
@@ -565,7 +625,7 @@ body:not(.topDown) .token.option:hover svg{transform:scaleY(1.145) translateY(-5
 <button id="faster" title="Fast turns" aria-label="Fast turns" aria-pressed="false"><svg><use href="#quick"/></svg></button>
 <button id="audio" title="Sound effects" aria-label="Sound effects" aria-pressed="true"><svg><use href="#sound"/></svg></button>
 <button id="help" title="How to play" aria-label="How to play"><svg><use href="#question"/></svg></button>
-<button id="new"><svg><use href="#plus"/></svg>New game</button>
+<button id="friends" aria-label="Play online" title="Play online"><svg><use href="#friendsIcon"/></svg><span class="lamp"></span><b>Play online</b></button><button id="new"><svg><use href="#plus"/></svg>New game</button>
 </nav>
 </header>
 <main>
@@ -1286,12 +1346,13 @@ const canceled=Symbol('cancel');
 function task(fn){
  let id=revision;
  let pause=async ms=>{
-  await wait(duration(ms));while(modal.open&&id===revision)await wait(65);
+  await wait(duration(ms));while(!net&&modal.open&&id===revision)await wait(65);
   if(id!==revision)throw canceled;
  };
  fn(pause).catch(error=>{if(error!==canceled)console.error(error)})
 }
 function save(){
+ if(net)return;
  if(!game||!['ready','choose','done'].includes(game.phase))return;
  games[key]=JSON.stringify(game);try{localStorage.setItem(key,games[key])}catch{}
 }
@@ -1345,7 +1406,7 @@ function display(){
  $('#rollDie').disabled=!can;
  $('#action').textContent=done?'Play again':can?'Roll dice':game.phase==='choose'&&!isBot()?'Pick a pawn':game.phase==='rolling'?'Rolling…':game.phase==='moving'?'Moving…':isBot()?'Thinking…':'Next turn';
  for(let i=0;i<4;i++)$('#b'+i)?.classList.toggle('currentTurn',i===game.active);
- force=true;
+ if(net)netPanel();force=true;
 }
 function setPhase(phase,text){game.phase=phase;message=text;display()}
 function clearChoices(){
@@ -1355,6 +1416,7 @@ function clearChoices(){
  })
 }
 function showChoices(keys){
+ if(net&&net.seat!==game.active)return;
  let i=game.active;
  for(let k of keys){
   let btn=$('#p'+i+k),d=active().pawns[k],dest=arrive(d,game.last);
@@ -1363,7 +1425,7 @@ function showChoices(keys){
   btn.title=info;btn.setAttribute('aria-label',colours[i]+' pawn '+(k+1)+'. '+info);
   btn.onfocus=btn.onpointerenter=()=>preview(i,k);
   btn.onblur=btn.onpointerleave=()=>$('#guides').innerHTML='';
-  btn.onclick=()=>{if(game.phase==='choose'&&game.active===i)task(pause=>advance(k,pause))}
+  btn.onclick=()=>{if(game.phase==='choose'&&game.active===i){if(net)sendMove(k);else task(pause=>advance(k,pause))}}
  }
 }
 function begin(note=''){
@@ -1375,14 +1437,15 @@ function begin(note=''){
  if(isBot())task(async pause=>{await pause(365);await roll(pause)})
 }
 function requestRoll(){
+ if(net){if(game.phase==='done')roomDetails();else sendMove();return}
  if(modal.open||flipLock)return;
  if(game.phase==='done'){restart();return}
  if(game.phase==='ready'&&!isBot()){wake();task(roll)}
 }
-async function roll(pause){
+async function roll(pause,forced){
  if(game.phase!=='ready')return;
  if(race)clearPreview();
- let n=Math.floor(Math.random()*6)+1;
+ let n=forced||Math.floor(Math.random()*6)+1;
  game.last=n;game.turns++;game.extra=false;checkpointRoll();
  setPhase('rolling',(active().name==='You'?'You roll':active().name+' rolls')+' the die…');
  let t=isBot()?316:475;
@@ -1447,7 +1510,7 @@ function finishTurn(took,note){
 }
 function win(){
  let p=active();setPhase('done',(race?'Square 100':game.goal+' home')+' in '+game.turns+' total rolls.');save();celebrate();react('Celebrate');
- task(async pause=>{await pause(1130);victory()})
+ if(!net)task(async pause=>{await pause(1130);victory()})
 }
 function init(s){
  revision++;
@@ -1484,7 +1547,7 @@ function help(){
  ['star','<strong>Stars are safe.</strong> On other shared squares, land on rivals to send them to base. Rolling a six or making a capture earns one extra turn.'],
  ['trophy','<strong>Follow your colour</strong> into the centre after one lap. You need an exact roll to finish.']
  ];
- rules.push(['eye','Switch between a tilted table and an overhead view. Use the fast-forward button for quicker turns.']);
+ rules.push(['friendsIcon','<strong>Play online.</strong> Create a room, share the code and start once your friends are seated. Return with the same browser to reclaim your colour.']);rules.push(['eye','Switch between a tilted table and an overhead view. Use the fast-forward button for quicker turns.']);
  openBox('<h2 id="title">'+(race?'Snakes &amp; Ladders':'Ludo')+'</h2><p>'+(race?'Be the first to reach 100.':'Bring '+game.goal+' pawn'+(game.goal>1?'s':'')+' home first.')+'</p><div class="rules">'+rules.map(([s,t])=>'<div>'+icon(s)+'<p>'+t+'</p></div>').join('')+'</div><button class="primary" id="ok">Got it</button>');$('#ok').onclick=()=>modal.close()
 }
 function configure(){
@@ -1498,7 +1561,7 @@ function configure(){
   sel.onchange=()=>{if(sel.value!=='human'&&input.value==='You')input.value=colours[i];sync()};sync();
  });
  all('[data-goal]').forEach(b=>b.onclick=()=>{draft.goal=+b.dataset.goal;all('[data-goal]').forEach(t=>press(t,b===t))});
- $('#begin').onclick=()=>{
+ $('#begin').insertAdjacentHTML('afterend','<button class="plain" id="fromLocal">Play online with friends</button>');$('#fromLocal').onclick=friendClick;$('#begin').onclick=()=>{
   draft.seats=all('.config label').map((el,i)=>({type:el.querySelector('select').value,name:el.querySelector('input').value.trim()||colours[i]}));
   let valid=draft.seats.filter(p=>p.type!=='off'),warn=$('#warning');
   if(valid.length<2){warn.textContent='Choose at least two players.';return}
@@ -1508,14 +1571,14 @@ function configure(){
   init(fresh(draft))
  }
 }
-$('#new').onclick=()=>{if(!flipLock)configure()};$('#new').setAttribute('aria-label','New game');$('#new').title='New game';
+$('#new').onclick=()=>{if(!net&&!flipLock&&!working)configure()};$('#new').setAttribute('aria-label','New game');$('#new').title='New game';
 $('#help').onclick=()=>{if(!flipLock)help()};
 $('#tilt').onclick=()=>{tilt=!tilt;optionState()};
 $('#rollDie').onclick=$('#action').onclick=requestRoll;
 
 $('#audio').onclick=()=>{sound=!sound;optionState();wake();sfx('step')};
 $('#faster').onclick=()=>{fast=!fast;optionState()};
-modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onclick=e=>{if(e.target===modal&&!working&&!(net&&(!activeRoom()||$('#confirmEnd'))))modal.close()};
 document.addEventListener('pointerdown',wake,{passive:true});
 document.addEventListener('keydown',e=>{
  if(flipLock||modal.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
@@ -1535,6 +1598,7 @@ function loadFace(){
  init(load())
 }
 async function flip(target){
+ if(net){roomDetails();return}if(working)return;
  if(target===race||flipLock||modal.open)return;
  if(race)clearPreview();
  flipLock=true;revision++;
@@ -1553,7 +1617,354 @@ async function flip(target){
 }
 for(let tab of all('[data-play]'))tab.onclick=()=>flip(tab.dataset.play==='snakes');
 if(dual)try{race=localStorage.getItem(baseKey+'.last')!=='ludo'}catch{}
-optionState();artwork();loadFace();
+// A room stores dice rolls and pawn choices rather than writable board coordinates.
+const seats='rgyb', seatKeys=[...seats];
+function decodeMatch(room,tape){
+ const players=seatKeys.map(c=>{
+  let seat=room.seats[c];
+  return {name:seat?.name||'',type:seat?'human':'off',pawns:race?[0]:[-1,-1,-1,-1]}
+ });
+ const s={players,goal:race?100:4,active:0,phase:'ready',turns:0,last:5,extra:false};
+ if(tape[0]!=='X')throw Error('Unknown match version');
+ for(let ch of tape.slice(1)){
+  let i=s.active,p=players[i],pending=s.phase==='choose',hit=false;
+  if(s.phase==='done')throw Error('Game finished');
+  if(!pending){
+   if(!/^[1-6]$/.test(ch))throw Error('Expected a roll');
+   s.last=+ch;s.turns++;s.extra=false;
+  }
+  if(race){
+   let dest=p.pawns[0]+s.last;
+   if(dest<=100)p.pawns[0]=lifts.get(dest)||maps.find(m=>m.top===dest)?.end||dest;
+   if(dest===100){s.phase='done';continue}
+  }else{
+   let available=moves(p,s.last),unique=distinct(p,available),key=unique[0];
+   if(pending){
+    key='ABCD'.indexOf(ch);
+    if(!available.includes(key))throw Error('Invalid pawn');
+   }else if(unique.length>1){s.phase='choose';continue}
+   if(key!=null){
+    let d=p.pawns[key]=arrive(p.pawns[key],s.last);
+    for(let {j,keys} of victims(players,i,d))for(let k of keys){players[j].pawns[k]=-1;hit=true}
+    if(score(p)===4){s.phase='done';continue}
+   }
+  }
+  s.phase='ready';
+  s.extra=!race&&(hit||s.last===6);
+  if(!s.extra)s.active=nextPlayer(players,i);
+ }
+ return s
+}
+
+let net=null,servicePromise=null,working=false;
+const friendBtn=$('#friends'),chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',nickKey='gamebox.guest.v1',previousKey=()=>baseKey+'.recent.'+roomKind();
+const roomKind=()=>race?'snakes':'ludo',roomTitle=()=>race?'Snakes &amp; Ladders':'Ludo';
+const randomChars=(n,alphabet=chars)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>alphabet[x%alphabet.length]).join('');
+const getItem=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+const putItem=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch{}};
+const tidyCode=s=>s.trim().toUpperCase().replace(/[\s-]/g,'');
+const niceCode=s=>s.slice(0,5)+' '+s.slice(5);
+const nameOK=s=>s.replace(/[<>\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,9);
+const activeRoom=()=>net&&net.room?.play;
+function netFail(s){
+ let warn=$('#neterror');
+ if(warn)warn.textContent=s;
+ else if(net&&activeRoom()){$('#status').textContent=s}
+}
+const eyebrow=()=>'<div class="eyeline">'+icon(race?'bite':'tiles')+roomTitle()+' · Private room</div>';
+const errBox='<p id="neterror" class="neterror" role="alert"></p>';
+const blockClose=()=>{$('#window .close').hidden=true};
+function updateEntry(join,code){
+ $('#createTab').setAttribute('aria-pressed',String(!join));$('#joinTab').setAttribute('aria-pressed',String(join));
+ $('#codeLabel').hidden=!join;$('#joinCode').required=join;
+ if(code)$('#joinCode').value=niceCode(code);
+ $('#enterRoom').textContent=join?'Join room':'Create room';
+ $('#netform').dataset.mode=join?'join':'create';
+ netFail('');
+}
+function onlineMenu(code='',reason=''){
+ if(net)return roomDetails();
+ if(working||flipLock)return;
+ const prev=getItem(previousKey());
+ openBox(eyebrow()+'<h2 id="title">Play online</h2><p>Play together on 2–4 devices. Use a nickname your friends will recognise.</p>'+
+ '<div class="nswitch"><button id="createTab">Create room</button><button id="joinTab">Join room</button></div>'+
+ '<form class="netform" id="netform"><label>Nickname<input id="guest" maxlength="9" autocomplete="nickname" placeholder="Your name" required></label>'+
+ '<label id="codeLabel">Private room code<input id="joinCode" spellcheck="false" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="Enter 10 characters"></label>'+
+ '<button class="primary" id="enterRoom" type="submit"></button></form>'+errBox+
+ (prev&&!code?'<button class="mini" id="recent">Rejoin '+html(niceCode(prev))+'</button>':'')+
+ '<p class="fine">No sign-up needed. Share the code only with friends. Rooms are playable for 24 hours.</p>');
+ $('#guest').value=getItem(nickKey);updateEntry(!!code,code);netFail(reason);
+ $('#joinTab').onclick=()=>{updateEntry(true);$('#joinCode').focus()};
+ $('#createTab').onclick=()=>updateEntry(false);
+ $('#netform').onsubmit=e=>{
+  e.preventDefault();const join=$('#netform').dataset.mode==='join';
+  const name=nameOK($('#guest').value),id=tidyCode($('#joinCode').value);
+  if(!name||name.toLowerCase()==='you')return netFail('Use a nickname other than “You”.');
+  if(join&&!/^[A-HJ-NP-Z2-9]{10}$/.test(id))return netFail('Use all 10 characters of the room code.');
+  connectRoom(join?id:'',name,false)
+ };
+ if($('#recent'))$('#recent').onclick=()=>connectRoom(prev,'',true)
+}
+function waitScreen(label){
+ openBox(eyebrow()+'<h2 id="title">'+label+'</h2><p>Connecting to your game…</p>'+errBox);
+ blockClose()
+}
+function mapError(e){
+ if(e.userMessage)return e.userMessage;
+ const msg=String(e.code||'')+String(e.message||'');
+ if(/permission|denied/i.test(msg))return 'Room unavailable. Check the code. Only seated players can rejoin after the match starts.';
+ if(/too-many/i.test(msg))return 'Guest sign-in is temporarily limited. Please try later.';
+ if(/auth\/(unauthorized|operation-not-allowed|api-key|invalid-api-key|configuration)/i.test(msg))return 'Guest sign-in is unavailable. Try again later.';
+ return 'Could not reach the game. Check your connection and try again.'
+}
+const problem=userMessage=>Object.assign(new Error(userMessage),{userMessage});
+function timed(promise,ms=30000){
+ let timer;return Promise.race([promise,new Promise((_,no)=>{timer=setTimeout(()=>no(problem('Connection timed out. Check your internet and try again.')),ms)})]).finally(()=>clearTimeout(timer))
+}
+async function service(){
+ if(!servicePromise)servicePromise=import('../rooms-v1.js').then(m=>m.openService()).catch(e=>{servicePromise=null;throw e});
+ return timed(servicePromise)
+}
+const mySeat=(r,id)=>seatKeys.findIndex(c=>r?.seats[c]?.id===id);
+const roomUrl=(code,kind=roomKind())=>{
+ const u=new URL(location.href);
+ if(!dual&&kind!==roomKind())u.pathname=u.pathname.replace(/\/(ludo|snakes-and-ladders)\/(index\.html)?$/,'/'+(kind==='ludo'?'ludo':'snakes-and-ladders')+'/');
+ u.search='';u.hash='room='+code;return u.href;
+};
+function setHash(code){const u=new URL(location.href);u.hash=code?'room='+code:'';history.replaceState(null,'',u.href)}
+async function connectRoom(code,name,resume){
+ if(working||net)return;
+ working=true;waitScreen(code?'Joining room':'Creating room');
+ try{
+  const db=await service(),uid=db.uid;
+  let ref,room,seat;
+  if(!code){
+   code=randomChars(10);ref=db.ref('rooms/'+code);
+   let data={born:db.time(),kind:roomKind(),seats:{r:{id:uid,name}}};
+   if((await timed(db.get(ref))).exists())throw problem('Code already used. Please create another room.');
+   await timed(db.set(ref,data));seat=0;room=data;
+  }else{
+   ref=db.ref('rooms/'+code);room=(await timed(db.get(ref))).val();
+   if(!room){if(getItem(previousKey())===code)putItem(previousKey(),'');throw problem('Room not found. Check the code or ask the host for a new one.')}
+   if(room.kind!==roomKind()){
+    if(!dual){if(name)putItem(nickKey,name);location.assign(roomUrl(code,room.kind));return}
+    race=room.kind==='snakes';loadFace();waitScreen('Joining room')
+   }
+   seat=mySeat(room,uid);
+   if(seat<0&&resume){
+    working=false;onlineMenu(code,room.play?'The game has started. Reopen on the original device.':'');return
+   }
+   if(seat===-1){
+    if(room.play)throw problem('This match has started. Only its original players can rejoin.');
+    for(let i=1;i<=3;i++){
+     if(room.seats[seats[i]])continue;
+     let child=db.ref('rooms/'+code+'/seats/'+seats[i]);
+     try{await timed(db.set(child,{id:uid,name}));seat=i;break}
+     catch(e){if(!/permission/i.test(String(e.code)+e.message))throw e}
+    }
+    if(seat<0)throw problem('The room is full or the host has started the match.');
+    room=(await timed(db.get(ref))).val();
+   }
+  }
+  if(!room||mySeat(room,uid)!==seat)throw problem('The host closed this room.');
+  if(name)putItem(nickKey,name);
+  putItem(previousKey(),code);setHash(code);working=false;
+  attachRoom({db,ref,code,uid,seat,room,stops:[],online:{},connected:false,busy:false,anim:false,shown:null});
+ }catch(e){
+  working=false;if(net)detach(false);setHash('');onlineMenu(code||'',mapError(e))
+ }
+}
+function attachRoom(o){
+ net=o;revision++;
+ document.body.classList.add('joined');friendBtn.querySelector('b').textContent='Room';friendBtn.setAttribute('aria-label','Room details');
+ o.playRef=o.db.ref('rooms/'+o.code+'/play');
+ o.line=o.db.ref('online/'+o.code+'/'+o.uid+'/'+randomChars(12,'abcdefghjklmnpqrstuvwxyz23456789'));
+ const listen=(path,fn,fail=()=>{})=>o.stops.push(o.db.watch(path,s=>{if(net===o)fn(s.val())},e=>{if(net===o&&!o.leaving)fail(e)}));
+ listen(o.ref,r=>{
+  if(o.leaving)return;if(!r||mySeat(r,o.uid)!==o.seat)return disconnectedRoom('This room was closed or your seat is no longer available.');
+  o.room=r;syncRoom(o);
+ },()=>disconnectedRoom('The room expired or is no longer available.'));
+ listen(o.db.ref('.info/connected'),async v=>{
+  o.connected=!!v;document.body.classList.toggle('connected',!!v);
+  updateRoomUI();
+  if(v){
+   try{
+    await o.db.drop(o.line).remove();
+    if(net===o&&o.connected)await o.db.set(o.line,true)
+   }catch{}
+  }
+ });
+ listen(o.db.ref('online/'+o.code),v=>{o.online=v||{};updateRoomUI()});
+ o.timeId=setInterval(()=>{if(net===o&&typeof o.room.born==='number'&&Date.now()-o.room.born>=86400000)disconnectedRoom('This room has reached its 24-hour limit.')},60000);
+}
+function disconnectedRoom(msg){
+ detach(true);onlineMenu('',msg)
+}
+function detach(forget){
+ const o=net;if(!o)return;
+ net=null;revision++;clearInterval(o.timeId);o.stops.forEach(fn=>fn());
+ o.db.remove(o.line).then(()=>o.db.drop(o.line).cancel()).catch(()=>{});
+ if(forget)putItem(previousKey(),'');
+ setHash('');document.body.classList.remove('joined','connected');
+ friendBtn.querySelector('b').textContent='Play online';friendBtn.setAttribute('aria-label','Play online');
+ $('#confetti').innerHTML='';loadFace()
+}
+function updateRoomUI(){
+ if(!net)return;
+ if(modal.open&&$('#rlist'))paintRoster();
+ if(net.shown&&net.room.play)display()
+}
+function playStamp(s,t,round){return {s:s.phase,a:seats[s.active],t,round}}
+function samePlay(a,b){return a&&b&&a.t===b.t&&a.round===b.round&&a.a===b.a&&a.s===b.s}
+function sayRoomError(o,msg){
+ if(net!==o)return;
+ if(!modal.open||!$('#rlist'))roomDetails();netFail(msg)
+}
+async function submit(o,past,next){
+ if(o.busy||o.anim||!o.connected||net!==o)return;
+ o.busy=true;updateRoomUI();
+ try{
+  const res=await o.db.tx(o.playRef,v=>past?samePlay(v,past)?next:undefined:v==null?next:undefined);
+  if(net===o&&!res.committed&&(!o.room.play||samePlay(o.room.play,past)))sayRoomError(o,'The room changed. Reopen it and try again.')
+ }catch(e){sayRoomError(o,mapError(e))}
+ finally{if(net===o){o.busy=false;updateRoomUI()}}
+}
+function startOnline(){
+ const o=net;if(!o||o.seat!==0||Object.keys(o.room.seats).length<2||o.room.play&&o.room.play.s!=='done')return;
+ submit(o,o.room.play,{t:'X',s:'ready',a:'r',round:(o.room.play?.round||0)+1})
+}
+function rollValue(){let n;do{n=crypto.getRandomValues(new Uint8Array(1))[0]}while(n>=252);return n%6+1}
+function sendMove(k){
+ const o=net;
+ if(!o||modal.open||!o.connected||o.busy||o.anim||!samePlay(o.room.play,o.shown)||o.seat!==game.active)return;
+ const p=o.shown;if(p.s!==(k===undefined?'ready':'choose'))return;
+ if(k!==undefined&&!moves(active(),game.last).includes(k))return;
+ wake();const t=p.t+(k===undefined?String(rollValue()):'ABCD'[k]);
+ const next=decodeMatch(o.room,t);submit(o,p,playStamp(next,t,p.round))
+}
+function roomDetails(){
+ const o=net;if(!o)return;
+ const p=o.room.play,lobby=!p,done=p?.s==='done',host=o.seat===0;
+ openBox(eyebrow()+'<h2 id="title">'+(lobby?'Invite friends':done?(p.a===seats[o.seat]?'You win!':html(o.room.seats[p.a].name)+' wins!'):'Your room')+'</h2>'+
+ '<p>'+(lobby?'Share the code or invite link. Once the match starts, seats are locked.':done?'Round '+p.round+' finished in '+game.turns+' rolls.':'You’re '+colours[o.seat].toLowerCase()+'. Rejoin on this browser with the same code.')+'</p>'+
+ '<div class="roombox"><button class="digits" id="copyCode" aria-label="Copy room code">'+niceCode(o.code)+' '+icon('copy')+'</button>'+
+ '<button class="copyInvite" id="invite">'+icon('chain')+' Copy invite link</button><input aria-label="Invite" class="netcopy" readonly hidden></div>'+
+ '<div class="rtitle" id="rtitle"></div><div id="rlist" class="rlist"></div>'+errBox+
+ '<button class="primary" id="roomStart"></button>'+
+ '<div class="roomActions"><button id="netExit">'+(lobby&&!host?'Leave room':'Back to local play')+'</button>'+(host?'<button id="netEnd" class="danger">Close room</button>':'')+'</div>');
+ if(lobby)blockClose();
+ $('#copyCode').onclick=()=>copyInvite(o.code,'Code copied');
+ $('#invite').onclick=()=>copyInvite(roomUrl(o.code),'Link copied');
+ $('#roomStart').onclick=()=>{if(lobby||done)startOnline();else modal.close()};
+ $('#netExit').onclick=()=>{
+  if(!lobby||host){detach(false);return}
+  leaveRoom(false)
+ };
+ if(host)$('#netEnd').onclick=()=>confirmClose();
+ paintRoster()
+}
+async function copyInvite(text,tip){
+ let button=$('#invite');
+ try{await navigator.clipboard.writeText(text);button.textContent=tip;
+  setTimeout(()=>{button.innerHTML=icon('chain')+' Copy invite link'},1900)}
+ catch{const box=$('.netcopy');if(box){box.hidden=false;box.value=text;box.focus();box.select();button.textContent='Select and copy below'}}
+}
+function confirmClose(){
+ openBox(eyebrow()+'<h2 id="title">Close this room?</h2><p>This removes the match and its history for all players. Your local games are unaffected.</p><button class="primary" id="keep">Keep playing</button><button class="plain danger" id="confirmEnd">Close for everyone</button>'+errBox);
+ blockClose();$('#keep').onclick=roomDetails;$('#confirmEnd').onclick=()=>leaveRoom(true)
+}
+async function leaveRoom(close){
+ let o=net;if(!o||o.busy)return;
+ if(!o.connected)return netFail('Reconnect before leaving the room.');
+ o.busy=true;o.leaving=true;
+ try{
+  await o.db.remove(close?o.ref:o.db.ref('rooms/'+o.code+'/seats/'+seats[o.seat]));
+  if(net===o)detach(true)
+ }catch(e){if(net===o){o.busy=false;o.leaving=false;roomDetails();netFail('The room changed. Please try again.')}}
+}
+function present(o,player){return !!player&&(player.id===o.uid?o.connected:!!o.online[player.id])}
+function paintRoster(){
+ const o=net,p=o.room.play,host=o.seat===0,count=Object.keys(o.room.seats).length;
+ let ready=0;
+ $('#rlist').innerHTML=seatKeys.map((c,i)=>{
+  const seat=o.room.seats[c],available=present(o,seat);
+  if(available)ready++;
+  return '<div class="rseat '+(!seat?'empty':o.seat===i?'mine':'')+'">'+pawnSVG[i]+(seat?'<b>'+html(seat.name)+'</b><small>'+(o.seat===i?'You':'')+(i===0?(o.seat===i?' · Host':'Host'):'')+'</small><span class="'+(available?'hereNow':'')+'">'+(available?'Connected':'Away')+'</span>':(p?'Unused seat':'Open seat'))+'</div>'
+ }).join('');
+ $('#rtitle').innerHTML=(o.connected?'Players':'Reconnecting…')+'<b>'+ready+' connected · '+count+'/4 seated</b>';
+ let start=$('#roomStart');
+ if(p&&p.s!=='done'){start.disabled=false;start.textContent='Back to board';return}
+ start.disabled=!host||count<2||!o.connected||ready<count||o.busy||o.anim;
+ start.textContent=!o.connected?'Reconnecting…':!host?p?'Waiting for a rematch':'Waiting for the host':count<2?'Waiting for friends':ready<count?'Waiting for players':o.busy?'Starting…':p?'Play again':'Start with '+count+' players'
+}
+function netPanel(){
+ const o=net;if(!o)return;
+ const p=o.room.play,mine=o.seat===game.active;
+ const synced=p&&samePlay(o.shown,p)&&!o.anim&&!o.busy&&o.connected;
+ const done=game.phase==='done',choose=game.phase==='choose',ready=game.phase==='ready',can=synced&&mine&&ready;
+ const head=(mine?(done?'You win!':'Your turn'):done?active().name+' wins!':label(active()));
+ $('#whose').textContent=head;$('#whose').style.fontSize=min(7.65,74/head.length)+'cqw';
+ $('#rollDie').disabled=!can;$('#action').disabled=!can&&!done;
+ $('#action').textContent=done?'Room':!o.connected?'Offline':o.busy&&!o.anim?'Sending…':game.phase==='rolling'?'Rolling…':game.phase==='moving'?'Moving…':choose?(mine?'Pick a pawn':'Choosing…'):mine?'Roll dice':'Waiting…';
+ if(!o.connected)$('#status').textContent='Reconnecting to your room…';
+ else if(!o.anim&&(ready||choose)){
+  const info=choose?(mine?'Rolled '+game.last+'. Tap a glowing pawn.':active().name+' is choosing a pawn.'):
+    !mine?(!present(o,o.room.seats[seats[game.active]])?active().name+' is reconnecting.':('You’re '+colours[o.seat].toLowerCase()+'. '+(game.extra?'Bonus roll for ':'Waiting for ')+active().name+'.')):
+    game.extra?'Bonus roll!':!race&&active().pawns.every(v=>v<0||v===56)?'Roll a 6 to leave base.':'You’re '+colours[o.seat].toLowerCase()+'. Roll to move.';
+  $('#status').textContent=info
+ }
+ for(const el of all('.token.option'))el.disabled=!(synced&&mine&&choose)
+}
+function renderOnline(o,s,rebuild){
+ const previous=game;
+ game=s;message='';
+ if(rebuild){
+  revision++;modal.close();resetSpin();react('Idle');camYaw=.67;
+  if(race)makeRace();else makeLudo()
+ }else{
+  if(race)racePlace();else{clearChoices();positionAll()}
+ }
+ if(s.phase==='choose'&&o.seat===s.active)showChoices(moves(active(),s.last));
+ display();
+ if(s.phase==='done'){
+  if(previous.phase!=='done'||rebuild){celebrate();react('Celebrate')}
+  roomDetails()
+ }
+}
+function syncRoom(o){
+ if(net!==o||o.leaving)return;
+ const p=o.room.play;
+ if(!p){if(!$('#rlist')&&!$('#confirmEnd'))roomDetails();else updateRoomUI();return}
+ if(o.anim||samePlay(o.shown,p)){updateRoomUI();return}
+ let target;
+ try{target=decodeMatch(o.room,p.t);if(!samePlay(playStamp(target,p.t,p.round),p))throw Error('Invalid turn')}
+ catch(e){return sayRoomError(o,'The match history is invalid. Please open a new room.')}
+ const prior=o.shown;
+ o.shown=p;
+ if(!prior||p.round!==prior.round||p.t.length!==prior.t.length+1||document.hidden||modal.open){
+  renderOnline(o,target,true);return
+ }
+ const ch=p.t.slice(-1),num=+ch;
+ o.anim=true;
+ task(async pause=>{
+  try{if(num)await roll(pause,num);else await advance('ABCD'.indexOf(ch),pause)}
+  catch(e){if(e===canceled||net!==o)return;o.anim=false;renderOnline(o,target,true);syncRoom(o);return}
+  if(net!==o)return;
+  o.anim=false;renderOnline(o,target,false);syncRoom(o)
+ })
+}
+function friendClick(){if(net)roomDetails();else onlineMenu()}
+friendBtn.onclick=friendClick;
+modal.addEventListener('cancel',e=>{if(working||net&&(!activeRoom()||$('#confirmEnd')))e.preventDefault()});
+function checkLink(){
+ const id=location.hash.match(/^#room=([A-HJ-NP-Z2-9]{10})$/i)?.[1]?.toUpperCase();
+ if(!id||working)return;
+ if(net){setHash(net.code);roomDetails();return}
+ connectRoom(id,'',true)
+}
+window.addEventListener('hashchange',checkLink);
+
+optionState();artwork();loadFace();checkLink();
 
 
 })();</script>

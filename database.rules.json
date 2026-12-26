@@ -1,0 +1,110 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth!=null&&$code.matches(/^[A-HJ-NP-Z2-9]{10}$/)&&(!data.exists()||((data.child('born').val()>now-86400000)&&(!data.child('play').exists()||(data.child('seats/r/id').val()==auth.uid||data.child('seats/g/id').val()==auth.uid||data.child('seats/y/id').val()==auth.uid||data.child('seats/b/id').val()==auth.uid))))",
+        ".write": "auth!=null&&$code.matches(/^[A-HJ-NP-Z2-9]{10}$/)&&((!data.exists()&&newData.child('seats/r/id').val()==auth.uid&&!newData.hasChild('play')&&!newData.hasChild('seats/g')&&!newData.hasChild('seats/y')&&!newData.hasChild('seats/b'))||(data.exists()&&!newData.exists()&&(data.child('seats/r/id').val()==auth.uid||!(data.child('born').val()>now-86400000))))",
+        ".validate": "newData.hasChildren(['kind','born','seats'])&&newData.child('seats').hasChild('r')",
+        "born": {
+          ".validate": "newData.isNumber()&&newData.val()==now"
+        },
+        "kind": {
+          ".validate": "newData.val()=='snakes'||newData.val()=='ludo'"
+        },
+        "seats": {
+          "r": {
+            ".write": false,
+            ".validate": "newData.hasChildren(['id','name'])&&newData.child('id').val()==auth.uid",
+            "id": {
+              ".validate": "newData.isString()"
+            },
+            "name": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=9&&newData.val().matches(/^[^<>]+$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "g": {
+            ".write": "auth!=null&&data.parent().parent().exists()&&(data.parent().parent().child('born').val()>now-86400000)&&!data.parent().parent().child('play').exists()&&((!data.exists()&&newData.child('id').val()==auth.uid&&!(data.parent().parent().child('seats/r/id').val()==auth.uid||data.parent().parent().child('seats/g/id').val()==auth.uid||data.parent().parent().child('seats/y/id').val()==auth.uid||data.parent().parent().child('seats/b/id').val()==auth.uid))||(data.child('id').val()==auth.uid&&!newData.exists()))",
+            ".validate": "newData.hasChildren(['id','name'])&&newData.child('id').val()==auth.uid",
+            "id": {
+              ".validate": "newData.isString()"
+            },
+            "name": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=9&&newData.val().matches(/^[^<>]+$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "y": {
+            ".write": "auth!=null&&data.parent().parent().exists()&&(data.parent().parent().child('born').val()>now-86400000)&&!data.parent().parent().child('play').exists()&&((!data.exists()&&newData.child('id').val()==auth.uid&&!(data.parent().parent().child('seats/r/id').val()==auth.uid||data.parent().parent().child('seats/g/id').val()==auth.uid||data.parent().parent().child('seats/y/id').val()==auth.uid||data.parent().parent().child('seats/b/id').val()==auth.uid))||(data.child('id').val()==auth.uid&&!newData.exists()))",
+            ".validate": "newData.hasChildren(['id','name'])&&newData.child('id').val()==auth.uid",
+            "id": {
+              ".validate": "newData.isString()"
+            },
+            "name": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=9&&newData.val().matches(/^[^<>]+$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "b": {
+            ".write": "auth!=null&&data.parent().parent().exists()&&(data.parent().parent().child('born').val()>now-86400000)&&!data.parent().parent().child('play').exists()&&((!data.exists()&&newData.child('id').val()==auth.uid&&!(data.parent().parent().child('seats/r/id').val()==auth.uid||data.parent().parent().child('seats/g/id').val()==auth.uid||data.parent().parent().child('seats/y/id').val()==auth.uid||data.parent().parent().child('seats/b/id').val()==auth.uid))||(data.child('id').val()==auth.uid&&!newData.exists()))",
+            ".validate": "newData.hasChildren(['id','name'])&&newData.child('id').val()==auth.uid",
+            "id": {
+              ".validate": "newData.isString()"
+            },
+            "name": {
+              ".validate": "newData.isString()&&newData.val().length>=1&&newData.val().length<=9&&newData.val().matches(/^[^<>]+$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".validate": "(!newData.hasChild('r')||newData.child('r/id').val()!=newData.child('g/id').val())&&(!newData.hasChild('r')||newData.child('r/id').val()!=newData.child('y/id').val())&&(!newData.hasChild('r')||newData.child('r/id').val()!=newData.child('b/id').val())&&(!newData.hasChild('g')||newData.child('g/id').val()!=newData.child('y/id').val())&&(!newData.hasChild('g')||newData.child('g/id').val()!=newData.child('b/id').val())&&(!newData.hasChild('y')||newData.child('y/id').val()!=newData.child('b/id').val())"
+        },
+        "play": {
+          ".write": "auth!=null&&newData.exists()&&(data.parent().child('born').val()>now-86400000)&&((newData.child('t').val()=='X'&&newData.child('s').val()=='ready'&&newData.child('a').val()=='r'&&data.parent().child('seats/r/id').val()==auth.uid&&(data.parent().child('seats/g').exists()||data.parent().child('seats/y').exists()||data.parent().child('seats/b').exists())&&((!data.exists()&&newData.child('round').val()==1)||(data.exists()&&data.child('s').val()=='done'&&newData.child('round').val()==data.child('round').val()+1)))||(data.exists()&&data.child('s').val()!='done'&&data.parent().child('seats').child(data.child('a').val()).child('id').val()==auth.uid&&newData.child('round').val()==data.child('round').val()&&newData.child('t').val().length==data.child('t').val().length+1&&newData.child('t').val().beginsWith(data.child('t').val())&&newData.child('t').val().length<=16384&&((data.child('s').val()=='ready'&&newData.child('t').val().matches(/^X[1-6A-D]*[1-6]$/))||(data.child('s').val()=='choose'&&newData.child('s').val()!='choose'&&newData.child('t').val().matches(/^X[1-6A-D]*[A-D]$/)))&&((newData.child('s').val()=='done'&&newData.child('a').val()==data.child('a').val())||(newData.child('s').val()=='ready'&&((data.child('a').val()=='r'&&newData.child('a').val()==(data.parent().child('seats/g').exists()?'g':(data.parent().child('seats/y').exists()?'y':(data.parent().child('seats/b').exists()?'b':'r'))))||(data.child('a').val()=='g'&&newData.child('a').val()==(data.parent().child('seats/y').exists()?'y':(data.parent().child('seats/b').exists()?'b':(data.parent().child('seats/r').exists()?'r':'r'))))||(data.child('a').val()=='y'&&newData.child('a').val()==(data.parent().child('seats/b').exists()?'b':(data.parent().child('seats/r').exists()?'r':(data.parent().child('seats/g').exists()?'g':'r'))))||(data.child('a').val()=='b'&&newData.child('a').val()==(data.parent().child('seats/r').exists()?'r':(data.parent().child('seats/g').exists()?'g':(data.parent().child('seats/y').exists()?'y':'r'))))))||(data.parent().child('kind').val()=='ludo'&&newData.child('a').val()==data.child('a').val()))))",
+          ".validate": "newData.hasChildren(['a','t','s','round'])",
+          "a": {
+            ".validate": "newData.isString()&&newData.val().matches(/^[rgyb]$/)"
+          },
+          "s": {
+            ".validate": "newData.val()=='ready'||newData.val()=='choose'||newData.val()=='done'"
+          },
+          "t": {
+            ".validate": "newData.isString()"
+          },
+          "round": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "online": {
+      "$code": {
+        ".read": "auth!=null&&(root.child('rooms').child($code).child('born').val()>now-86400000)&&(root.child('rooms').child($code).child('seats/r/id').val()==auth.uid||root.child('rooms').child($code).child('seats/g/id').val()==auth.uid||root.child('rooms').child($code).child('seats/y/id').val()==auth.uid||root.child('rooms').child($code).child('seats/b/id').val()==auth.uid)",
+        "$uid": {
+          "$conn": {
+            ".write": "auth!=null&&auth.uid==$uid&&$code.matches(/^[A-HJ-NP-Z2-9]{10}$/)&&(!newData.exists()||((root.child('rooms').child($code).child('born').val()>now-86400000)&&(root.child('rooms').child($code).child('seats/r/id').val()==auth.uid||root.child('rooms').child($code).child('seats/g/id').val()==auth.uid||root.child('rooms').child($code).child('seats/y/id').val()==auth.uid||root.child('rooms').child($code).child('seats/b/id').val()==auth.uid)))",
+            ".validate": "newData.val()==true&&$conn.matches(/^[a-z0-9]{12}$/)"
+          }
+        }
+      }
+    }
+  }
+}
